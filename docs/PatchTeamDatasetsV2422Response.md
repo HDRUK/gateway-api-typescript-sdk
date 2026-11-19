@@ -1,19 +1,19 @@
-# SearchSimilarDatasetsRequest
+# PatchTeamDatasetsV2422Response
 
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **number** |  | [optional] [default to undefined]
+**message** | **string** |  | [optional] [default to undefined]
 
 ## Example
 
 ```typescript
-import { SearchSimilarDatasetsRequest } from '@hdruk/gateway-api-sdk';
+import { PatchTeamDatasetsV2422Response } from '@hdruk/gateway-api-sdk';
 
-const instance: SearchSimilarDatasetsRequest = {
-    id,
+const instance: PatchTeamDatasetsV2422Response = {
+    message,
 };
 ```
 

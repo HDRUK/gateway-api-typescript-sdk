@@ -1,4 +1,4 @@
-## @hdruk/gateway-api-sdk@2.57.1
+## @hdruk/gateway-api-sdk@2.58.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @hdruk/gateway-api-sdk@2.57.1 --save
+npm install @hdruk/gateway-api-sdk@2.58.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -207,7 +207,8 @@ Class | Method | HTTP request | Description
 *SearchDatasetsApi* | [**searchDatasets**](docs/SearchDatasetsApi.md#searchdatasets) | **POST** /api/v1/search/datasets | Search@datasets
 *SearchPublicationsApi* | [**searchPublications**](docs/SearchPublicationsApi.md#searchpublications) | **POST** /api/v1/search/publications | Search@publications
 *SearchPublicationsApi* | [**searchPublicationsByDoi**](docs/SearchPublicationsApi.md#searchpublicationsbydoi) | **POST** /api/v1/search/doi | Search@publications
-*SearchSimilarDatasetsApi* | [**searchSimilarDatasets**](docs/SearchSimilarDatasetsApi.md#searchsimilardatasets) | **POST** /api/v1/search/similar/datasets | Search@similarDatasets
+*SearchSimilarDatasetsApi* | [**searchSimilarDatasets**](docs/SearchSimilarDatasetsApi.md#searchsimilardatasets) | **POST** /api/v1/search/similar/datasets | Search for similar datasets (deprecated)
+*SearchSimilarDatasetsApi* | [**searchSimilarDatasetsV2**](docs/SearchSimilarDatasetsApi.md#searchsimilardatasetsv2) | **POST** /api/v2/search/similar/datasets | Search for similar datasets
 *SearchToolsApi* | [**searchTools**](docs/SearchToolsApi.md#searchtools) | **POST** /api/v1/search/tools | Search@tools
 *TeamDataAccessApplicationApi* | [**countTeamDarApplications**](docs/TeamDataAccessApplicationApi.md#countteamdarapplications) | **GET** /api/v1/teams/{teamId}/dar/applications/count | TeamDataAccessApplicationController@allCounts
 *TeamDataAccessApplicationApi* | [**countUniqueFieldsDarApplications**](docs/TeamDataAccessApplicationApi.md#countuniquefieldsdarapplications) | **GET** /api/v1/teams/{teamId}/dar/applications/count/{field} | TeamDataAccessApplicationController@count
@@ -257,6 +258,7 @@ Class | Method | HTTP request | Description
 
 ### Documentation For Models
 
+ - [ActiveExperiment](docs/ActiveExperiment.md)
  - [Alias](docs/Alias.md)
  - [Authentication200Response](docs/Authentication200Response.md)
  - [AuthenticationRequest](docs/AuthenticationRequest.md)
@@ -318,6 +320,14 @@ Class | Method | HTTP request | Description
  - [EditCsatRequest](docs/EditCsatRequest.md)
  - [EditDarIntegrationRequest](docs/EditDarIntegrationRequest.md)
  - [EditQuestionBankQuestionRequest](docs/EditQuestionBankQuestionRequest.md)
+ - [Experiment](docs/Experiment.md)
+ - [ExperimentDefinition](docs/ExperimentDefinition.md)
+ - [ExperimentDefinitionStepsInner](docs/ExperimentDefinitionStepsInner.md)
+ - [ExperimentDefinitionStepsInnerBlocksInner](docs/ExperimentDefinitionStepsInnerBlocksInner.md)
+ - [ExperimentInput](docs/ExperimentInput.md)
+ - [ExperimentResponseInput](docs/ExperimentResponseInput.md)
+ - [ExperimentTargeting](docs/ExperimentTargeting.md)
+ - [ExperimentTrigger](docs/ExperimentTrigger.md)
  - [ExportDatasetMetadata400Response](docs/ExportDatasetMetadata400Response.md)
  - [ExportMockDataset404Response](docs/ExportMockDataset404Response.md)
  - [FetchAllApplications200Response](docs/FetchAllApplications200Response.md)
@@ -406,11 +416,14 @@ Class | Method | HTTP request | Description
  - [License](docs/License.md)
  - [LoginRequest](docs/LoginRequest.md)
  - [Notification](docs/Notification.md)
+ - [OnboardingForm](docs/OnboardingForm.md)
+ - [OnboardingFormSchemasInner](docs/OnboardingFormSchemasInner.md)
  - [PatchDarSectionRequest](docs/PatchDarSectionRequest.md)
  - [PatchDarTemplate200Response](docs/PatchDarTemplate200Response.md)
  - [PatchDarTemplate200ResponseData](docs/PatchDarTemplate200ResponseData.md)
  - [PatchDarTemplateRequest](docs/PatchDarTemplateRequest.md)
  - [PatchDatasetsV2Request](docs/PatchDatasetsV2Request.md)
+ - [PatchTeamDatasetsV2422Response](docs/PatchTeamDatasetsV2422Response.md)
  - [ProgrammingLanguage](docs/ProgrammingLanguage.md)
  - [ProgrammingPackage](docs/ProgrammingPackage.md)
  - [Publication](docs/Publication.md)
@@ -454,9 +467,9 @@ Class | Method | HTTP request | Description
  - [SearchPublicationsByDoi200Response](docs/SearchPublicationsByDoi200Response.md)
  - [SearchPublicationsByDoiRequest](docs/SearchPublicationsByDoiRequest.md)
  - [SearchPublicationsRequest](docs/SearchPublicationsRequest.md)
- - [SearchSimilarDatasets200Response](docs/SearchSimilarDatasets200Response.md)
- - [SearchSimilarDatasets200ResponseDataInner](docs/SearchSimilarDatasets200ResponseDataInner.md)
- - [SearchSimilarDatasetsRequest](docs/SearchSimilarDatasetsRequest.md)
+ - [SearchSimilarDatasetsV2200Response](docs/SearchSimilarDatasetsV2200Response.md)
+ - [SearchSimilarDatasetsV2200ResponseDataInner](docs/SearchSimilarDatasetsV2200ResponseDataInner.md)
+ - [SearchSimilarDatasetsV2Request](docs/SearchSimilarDatasetsV2Request.md)
  - [SearchTools200Response](docs/SearchTools200Response.md)
  - [SearchTools200ResponseDataInner](docs/SearchTools200ResponseDataInner.md)
  - [SearchTools200ResponseDataInnerHighlightInner](docs/SearchTools200ResponseDataInnerHighlightInner.md)

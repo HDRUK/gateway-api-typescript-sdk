@@ -24,6 +24,24 @@ import type { RequestArgs } from './base';
 import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerMap } from './base';
 
 /**
+ * An experiment as served to a visitor, without its targeting rules
+ */
+export interface ActiveExperiment {
+    'id'?: number;
+    'name'?: string;
+    'paths'?: Array<string>;
+    /**
+     * See Experiment.trigger
+     */
+    'trigger'?: object;
+    /**
+     * See Experiment.definition
+     */
+    'definition'?: object;
+    'variant'?: string | null;
+    'endsAt'?: string | null;
+}
+/**
  * An alias used to label a team or dataset
  */
 export interface Alias {
@@ -756,6 +774,145 @@ export interface EditQuestionBankQuestionRequest {
     'title'?: string;
     'field'?: Array<object>;
 }
+/**
+ * A feedback prompt or design review shown to targeted visitors
+ */
+export interface Experiment {
+    'id'?: number;
+    'name'?: string;
+    'status'?: ExperimentStatusEnum;
+    'definition'?: ExperimentDefinition;
+    'targeting'?: ExperimentTargeting;
+    'trigger'?: ExperimentTrigger;
+    'starts_at'?: string | null;
+    'ends_at'?: string | null;
+    'created_by'?: number | null;
+    'responses_count'?: number;
+    'created_at'?: string;
+    'updated_at'?: string;
+    'deleted_at'?: string | null;
+}
+
+export const ExperimentStatusEnum = {
+    Draft: 'draft',
+    Active: 'active',
+    Paused: 'paused',
+    Archived: 'archived',
+} as const;
+
+export type ExperimentStatusEnum = typeof ExperimentStatusEnum[keyof typeof ExperimentStatusEnum];
+
+/**
+ * Steps and blocks rendered by @hdruk/experiments
+ */
+export interface ExperimentDefinition {
+    'steps'?: Array<ExperimentDefinitionStepsInner>;
+    'thankYou'?: string | null;
+}
+export interface ExperimentDefinitionStepsInner {
+    'id'?: string;
+    'blocks'?: Array<ExperimentDefinitionStepsInnerBlocksInner>;
+}
+export interface ExperimentDefinitionStepsInnerBlocksInner {
+    'id'?: string;
+    'type'?: ExperimentDefinitionStepsInnerBlocksInnerTypeEnum;
+}
+
+export const ExperimentDefinitionStepsInnerBlocksInnerTypeEnum = {
+    Heading: 'heading',
+    RichText: 'richText',
+    Image: 'image',
+    Rating: 'rating',
+    Choice: 'choice',
+    TextInput: 'textInput',
+    AbChoice: 'abChoice',
+    ConsentNotice: 'consentNotice',
+} as const;
+
+export type ExperimentDefinitionStepsInnerBlocksInnerTypeEnum = typeof ExperimentDefinitionStepsInnerBlocksInnerTypeEnum[keyof typeof ExperimentDefinitionStepsInnerBlocksInnerTypeEnum];
+
+export interface ExperimentInput {
+    'name': string;
+    'status': ExperimentInputStatusEnum;
+    /**
+     * See Experiment.definition
+     */
+    'definition': object;
+    /**
+     * See Experiment.targeting
+     */
+    'targeting': object;
+    /**
+     * See Experiment.trigger
+     */
+    'trigger': object;
+    'starts_at'?: string | null;
+    'ends_at'?: string | null;
+}
+
+export const ExperimentInputStatusEnum = {
+    Draft: 'draft',
+    Active: 'active',
+    Paused: 'paused',
+    Archived: 'archived',
+} as const;
+
+export type ExperimentInputStatusEnum = typeof ExperimentInputStatusEnum[keyof typeof ExperimentInputStatusEnum];
+
+export interface ExperimentResponseInput {
+    /**
+     * Answers keyed by question block id; unknown ids are dropped
+     */
+    'answers': object;
+    'path': string;
+    'variant'?: string | null;
+    'contact'?: boolean;
+    /**
+     * Required when contact is true and not signed in
+     */
+    'email'?: string | null;
+    /**
+     * reCAPTCHA v3 token for the experiment_response action
+     */
+    'recaptcha': string;
+}
+export interface ExperimentTargeting {
+    'paths'?: Array<string>;
+    'audience'?: ExperimentTargetingAudienceEnum;
+    'user_ids'?: Array<number>;
+    'percentage'?: number;
+}
+
+export const ExperimentTargetingAudienceEnum = {
+    All: 'all',
+    LoggedIn: 'logged_in',
+    LoggedOut: 'logged_out',
+    UserIds: 'user_ids',
+} as const;
+
+export type ExperimentTargetingAudienceEnum = typeof ExperimentTargetingAudienceEnum[keyof typeof ExperimentTargetingAudienceEnum];
+
+export interface ExperimentTrigger {
+    'on'?: ExperimentTriggerOnEnum;
+    'delaySeconds'?: number;
+    'frequency'?: ExperimentTriggerFrequencyEnum;
+}
+
+export const ExperimentTriggerOnEnum = {
+    Load: 'load',
+    Delay: 'delay',
+    ExitIntent: 'exitIntent',
+} as const;
+
+export type ExperimentTriggerOnEnum = typeof ExperimentTriggerOnEnum[keyof typeof ExperimentTriggerOnEnum];
+export const ExperimentTriggerFrequencyEnum = {
+    Once: 'once',
+    UntilAnswered: 'untilAnswered',
+    Always: 'always',
+} as const;
+
+export type ExperimentTriggerFrequencyEnum = typeof ExperimentTriggerFrequencyEnum[keyof typeof ExperimentTriggerFrequencyEnum];
+
 export interface ExportDatasetMetadata400Response {
     'message'?: string;
 }
@@ -1531,6 +1688,30 @@ export interface Notification {
     'updated_at'?: string;
     'deleted_at'?: string | null;
 }
+/**
+ * The data the metadata onboarding form is generated from
+ */
+export interface OnboardingForm {
+    'schemas'?: Array<OnboardingFormSchemasInner>;
+    'model'?: string;
+    'version'?: string;
+    /**
+     * JSON Schema of the selected input schema
+     */
+    'schema'?: object;
+    /**
+     * Team defaults in the selected schema
+     */
+    'defaultValues'?: object;
+    /**
+     * Only with dataset_id
+     */
+    'metadata'?: object | null;
+}
+export interface OnboardingFormSchemasInner {
+    'model'?: string;
+    'version'?: string;
+}
 export interface PatchDarSectionRequest {
     'name'?: string;
     'description'?: string;
@@ -1556,6 +1737,9 @@ export interface PatchDarTemplateRequest {
 export interface PatchDatasetsV2Request {
     'create_origin'?: string;
     'metadata'?: object;
+}
+export interface PatchTeamDatasetsV2422Response {
+    'message'?: string;
 }
 /**
  * A programming language available for tagging tools
@@ -1914,15 +2098,19 @@ export interface SearchPublicationsByDoiRequest {
 export interface SearchPublicationsRequest {
     'query'?: string;
 }
-export interface SearchSimilarDatasets200Response {
-    'data'?: Array<SearchSimilarDatasets200ResponseDataInner>;
+export interface SearchSimilarDatasetsV2200Response {
+    'data'?: Array<SearchSimilarDatasetsV2200ResponseDataInner>;
 }
-export interface SearchSimilarDatasets200ResponseDataInner {
-    '_source'?: Array<SearchDatasets200ResponseDataInnerSourceInner>;
-    'metadata'?: Array<any>;
+export interface SearchSimilarDatasetsV2200ResponseDataInner {
+    '_id'?: string;
+    '_source'?: object;
+    'metadata'?: object;
 }
-export interface SearchSimilarDatasetsRequest {
-    'id'?: number;
+export interface SearchSimilarDatasetsV2Request {
+    /**
+     * Dataset id
+     */
+    'id': number;
 }
 export interface SearchTools200Response {
     'current_page'?: number;
@@ -16099,16 +16287,51 @@ export type SearchPublicationsSourceEnum = typeof SearchPublicationsSourceEnum[k
 export const SearchSimilarDatasetsApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * Returns top three gateway datasets most similar to the provided dataset
-         * @summary Search@similarDatasets
-         * @param {SearchSimilarDatasetsRequest} searchSimilarDatasetsRequest Submit dataset id
+         * Deprecated: use /api/v2/search/similar/datasets, which this endpoint now serves. Responses carry Deprecation, Sunset and Link headers; it stops working after the Sunset date (17 May 2027).
+         * @summary Search for similar datasets (deprecated)
+         * @param {SearchSimilarDatasetsV2Request} searchSimilarDatasetsV2Request 
+         * @param {*} [options] Override http request option.
+         * @deprecated
+         * @throws {RequiredError}
+         */
+        searchSimilarDatasets: async (searchSimilarDatasetsV2Request: SearchSimilarDatasetsV2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'searchSimilarDatasetsV2Request' is not null or undefined
+            assertParamExists('searchSimilarDatasets', 'searchSimilarDatasetsV2Request', searchSimilarDatasetsV2Request)
+            const localVarPath = `/api/v1/search/similar/datasets`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(searchSimilarDatasetsV2Request, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Returns up to three gateway datasets sharing the most terms with the provided dataset\'s keywords and title. The provided dataset is never included.
+         * @summary Search for similar datasets
+         * @param {SearchSimilarDatasetsV2Request} searchSimilarDatasetsV2Request 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        searchSimilarDatasets: async (searchSimilarDatasetsRequest: SearchSimilarDatasetsRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'searchSimilarDatasetsRequest' is not null or undefined
-            assertParamExists('searchSimilarDatasets', 'searchSimilarDatasetsRequest', searchSimilarDatasetsRequest)
-            const localVarPath = `/api/v1/search/similar/datasets`;
+        searchSimilarDatasetsV2: async (searchSimilarDatasetsV2Request: SearchSimilarDatasetsV2Request, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'searchSimilarDatasetsV2Request' is not null or undefined
+            assertParamExists('searchSimilarDatasetsV2', 'searchSimilarDatasetsV2Request', searchSimilarDatasetsV2Request)
+            const localVarPath = `/api/v2/search/similar/datasets`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -16126,7 +16349,7 @@ export const SearchSimilarDatasetsApiAxiosParamCreator = function (configuration
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(searchSimilarDatasetsRequest, localVarRequestOptions, configuration)
+            localVarRequestOptions.data = serializeDataIfNeeded(searchSimilarDatasetsV2Request, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -16143,16 +16366,30 @@ export const SearchSimilarDatasetsApiFp = function(configuration?: Configuration
     const localVarAxiosParamCreator = SearchSimilarDatasetsApiAxiosParamCreator(configuration)
     return {
         /**
-         * Returns top three gateway datasets most similar to the provided dataset
-         * @summary Search@similarDatasets
-         * @param {SearchSimilarDatasetsRequest} searchSimilarDatasetsRequest Submit dataset id
+         * Deprecated: use /api/v2/search/similar/datasets, which this endpoint now serves. Responses carry Deprecation, Sunset and Link headers; it stops working after the Sunset date (17 May 2027).
+         * @summary Search for similar datasets (deprecated)
+         * @param {SearchSimilarDatasetsV2Request} searchSimilarDatasetsV2Request 
+         * @param {*} [options] Override http request option.
+         * @deprecated
+         * @throws {RequiredError}
+         */
+        async searchSimilarDatasets(searchSimilarDatasetsV2Request: SearchSimilarDatasetsV2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchSimilarDatasets(searchSimilarDatasetsV2Request, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['SearchSimilarDatasetsApi.searchSimilarDatasets']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns up to three gateway datasets sharing the most terms with the provided dataset\'s keywords and title. The provided dataset is never included.
+         * @summary Search for similar datasets
+         * @param {SearchSimilarDatasetsV2Request} searchSimilarDatasetsV2Request 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async searchSimilarDatasets(searchSimilarDatasetsRequest: SearchSimilarDatasetsRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchSimilarDatasets200Response>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.searchSimilarDatasets(searchSimilarDatasetsRequest, options);
+        async searchSimilarDatasetsV2(searchSimilarDatasetsV2Request: SearchSimilarDatasetsV2Request, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SearchSimilarDatasetsV2200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchSimilarDatasetsV2(searchSimilarDatasetsV2Request, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['SearchSimilarDatasetsApi.searchSimilarDatasets']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['SearchSimilarDatasetsApi.searchSimilarDatasetsV2']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
@@ -16165,14 +16402,25 @@ export const SearchSimilarDatasetsApiFactory = function (configuration?: Configu
     const localVarFp = SearchSimilarDatasetsApiFp(configuration)
     return {
         /**
-         * Returns top three gateway datasets most similar to the provided dataset
-         * @summary Search@similarDatasets
-         * @param {SearchSimilarDatasetsRequest} searchSimilarDatasetsRequest Submit dataset id
+         * Deprecated: use /api/v2/search/similar/datasets, which this endpoint now serves. Responses carry Deprecation, Sunset and Link headers; it stops working after the Sunset date (17 May 2027).
+         * @summary Search for similar datasets (deprecated)
+         * @param {SearchSimilarDatasetsV2Request} searchSimilarDatasetsV2Request 
+         * @param {*} [options] Override http request option.
+         * @deprecated
+         * @throws {RequiredError}
+         */
+        searchSimilarDatasets(searchSimilarDatasetsV2Request: SearchSimilarDatasetsV2Request, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+            return localVarFp.searchSimilarDatasets(searchSimilarDatasetsV2Request, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns up to three gateway datasets sharing the most terms with the provided dataset\'s keywords and title. The provided dataset is never included.
+         * @summary Search for similar datasets
+         * @param {SearchSimilarDatasetsV2Request} searchSimilarDatasetsV2Request 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        searchSimilarDatasets(searchSimilarDatasetsRequest: SearchSimilarDatasetsRequest, options?: RawAxiosRequestConfig): AxiosPromise<SearchSimilarDatasets200Response> {
-            return localVarFp.searchSimilarDatasets(searchSimilarDatasetsRequest, options).then((request) => request(axios, basePath));
+        searchSimilarDatasetsV2(searchSimilarDatasetsV2Request: SearchSimilarDatasetsV2Request, options?: RawAxiosRequestConfig): AxiosPromise<SearchSimilarDatasetsV2200Response> {
+            return localVarFp.searchSimilarDatasetsV2(searchSimilarDatasetsV2Request, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -16182,14 +16430,26 @@ export const SearchSimilarDatasetsApiFactory = function (configuration?: Configu
  */
 export class SearchSimilarDatasetsApi extends BaseAPI {
     /**
-     * Returns top three gateway datasets most similar to the provided dataset
-     * @summary Search@similarDatasets
-     * @param {SearchSimilarDatasetsRequest} searchSimilarDatasetsRequest Submit dataset id
+     * Deprecated: use /api/v2/search/similar/datasets, which this endpoint now serves. Responses carry Deprecation, Sunset and Link headers; it stops working after the Sunset date (17 May 2027).
+     * @summary Search for similar datasets (deprecated)
+     * @param {SearchSimilarDatasetsV2Request} searchSimilarDatasetsV2Request 
+     * @param {*} [options] Override http request option.
+     * @deprecated
+     * @throws {RequiredError}
+     */
+    public searchSimilarDatasets(searchSimilarDatasetsV2Request: SearchSimilarDatasetsV2Request, options?: RawAxiosRequestConfig) {
+        return SearchSimilarDatasetsApiFp(this.configuration).searchSimilarDatasets(searchSimilarDatasetsV2Request, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns up to three gateway datasets sharing the most terms with the provided dataset\'s keywords and title. The provided dataset is never included.
+     * @summary Search for similar datasets
+     * @param {SearchSimilarDatasetsV2Request} searchSimilarDatasetsV2Request 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public searchSimilarDatasets(searchSimilarDatasetsRequest: SearchSimilarDatasetsRequest, options?: RawAxiosRequestConfig) {
-        return SearchSimilarDatasetsApiFp(this.configuration).searchSimilarDatasets(searchSimilarDatasetsRequest, options).then((request) => request(this.axios, this.basePath));
+    public searchSimilarDatasetsV2(searchSimilarDatasetsV2Request: SearchSimilarDatasetsV2Request, options?: RawAxiosRequestConfig) {
+        return SearchSimilarDatasetsApiFp(this.configuration).searchSimilarDatasetsV2(searchSimilarDatasetsV2Request, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
