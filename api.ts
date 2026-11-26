@@ -141,6 +141,20 @@ export interface CreateApplicationsRequest {
     'permissions'?: Array<any>;
     'notifications'?: Array<any>;
 }
+export interface CreateCancerTypeFilter201Response {
+    'message'?: string;
+    'data'?: object;
+}
+export interface CreateCancerTypeFilterRequest {
+    'filter_id': string;
+    'label': string;
+    'description'?: string | null;
+    'category'?: string | null;
+    'primary_group'?: string | null;
+    'count'?: string;
+    'parent_id'?: number | null;
+    'sort_order'?: number;
+}
 export interface CreateCollectionsIntegrationsRequest {
     'name'?: string;
     'description'?: string;
@@ -484,10 +498,6 @@ export interface CreateToolsRequestCollectionsInner {
     'id'?: number;
     'user_id'?: number;
     'reason'?: string;
-}
-export interface CreateWidget201Response {
-    'message'?: string;
-    'data'?: object;
 }
 export interface CreateWidget400Response {
     'message'?: string;
@@ -2286,6 +2296,16 @@ export interface UpdateApplicationsRequest {
     'permissions': Array<any>;
     'notifications'?: Array<any>;
 }
+export interface UpdateCancerTypeFilterRequest {
+    'filter_id': string;
+    'label': string;
+    'description'?: string | null;
+    'category'?: string | null;
+    'primary_group'?: string | null;
+    'count': string;
+    'parent_id': number | null;
+    'sort_order': number;
+}
 export interface UpdateCollectionsV2Request {
     'name'?: string;
     'description'?: string;
@@ -3642,6 +3662,83 @@ export class AuthenticationApi extends BaseAPI {
 export const CancerTypeFilterApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
+         * Creates a cancer type filter. The level is derived from the parent.
+         * @summary Create a cancer type filter
+         * @param {CreateCancerTypeFilterRequest} createCancerTypeFilterRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createCancerTypeFilter: async (createCancerTypeFilterRequest: CreateCancerTypeFilterRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'createCancerTypeFilterRequest' is not null or undefined
+            assertParamExists('createCancerTypeFilter', 'createCancerTypeFilterRequest', createCancerTypeFilterRequest)
+            const localVarPath = `/api/v1/cancer_type_filters`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(createCancerTypeFilterRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Deletes the filter and all of its descendants.
+         * @summary Delete a cancer type filter
+         * @param {string} filterId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCancerTypeFilter: async (filterId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'filterId' is not null or undefined
+            assertParamExists('deleteCancerTypeFilter', 'filterId', filterId)
+            const localVarPath = `/api/v1/cancer_type_filters/{filter_id}`
+                .replace('{filter_id}', encodeURIComponent(String(filterId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Returns a single cancer type filter with its children by filter_id
          * @summary Get a single cancer type filter
          * @param {string} filterId Filter ID (e.g., 0_0, 0_0_2_59)
@@ -3651,7 +3748,7 @@ export const CancerTypeFilterApiAxiosParamCreator = function (configuration?: Co
         getCancerTypeFilter: async (filterId: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'filterId' is not null or undefined
             assertParamExists('getCancerTypeFilter', 'filterId', filterId)
-            const localVarPath = `/api/v1/cancer-type-filters/{filter_id}`
+            const localVarPath = `/api/v1/cancer_type_filters/{filter_id}`
                 .replace('{filter_id}', encodeURIComponent(String(filterId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3688,7 +3785,7 @@ export const CancerTypeFilterApiAxiosParamCreator = function (configuration?: Co
          * @throws {RequiredError}
          */
         getCancerTypeFilters: async (parentId?: number, level?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/api/v1/cancer-type-filters`;
+            const localVarPath = `/api/v1/cancer_type_filters`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -3723,6 +3820,49 @@ export const CancerTypeFilterApiAxiosParamCreator = function (configuration?: Co
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+         * @summary Replace a cancer type filter
+         * @param {string} filterId 
+         * @param {UpdateCancerTypeFilterRequest} updateCancerTypeFilterRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateCancerTypeFilter: async (filterId: string, updateCancerTypeFilterRequest: UpdateCancerTypeFilterRequest, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'filterId' is not null or undefined
+            assertParamExists('updateCancerTypeFilter', 'filterId', filterId)
+            // verify required parameter 'updateCancerTypeFilterRequest' is not null or undefined
+            assertParamExists('updateCancerTypeFilter', 'updateCancerTypeFilterRequest', updateCancerTypeFilterRequest)
+            const localVarPath = `/api/v1/cancer_type_filters/{filter_id}`
+                .replace('{filter_id}', encodeURIComponent(String(filterId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(updateCancerTypeFilterRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -3732,6 +3872,32 @@ export const CancerTypeFilterApiAxiosParamCreator = function (configuration?: Co
 export const CancerTypeFilterApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = CancerTypeFilterApiAxiosParamCreator(configuration)
     return {
+        /**
+         * Creates a cancer type filter. The level is derived from the parent.
+         * @summary Create a cancer type filter
+         * @param {CreateCancerTypeFilterRequest} createCancerTypeFilterRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async createCancerTypeFilter(createCancerTypeFilterRequest: CreateCancerTypeFilterRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateCancerTypeFilter201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.createCancerTypeFilter(createCancerTypeFilterRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CancerTypeFilterApi.createCancerTypeFilter']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Deletes the filter and all of its descendants.
+         * @summary Delete a cancer type filter
+         * @param {string} filterId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteCancerTypeFilter(filterId: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeleteApplications200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteCancerTypeFilter(filterId, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CancerTypeFilterApi.deleteCancerTypeFilter']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * Returns a single cancer type filter with its children by filter_id
          * @summary Get a single cancer type filter
@@ -3759,6 +3925,20 @@ export const CancerTypeFilterApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['CancerTypeFilterApi.getCancerTypeFilters']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+         * @summary Replace a cancer type filter
+         * @param {string} filterId 
+         * @param {UpdateCancerTypeFilterRequest} updateCancerTypeFilterRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateCancerTypeFilter(filterId: string, updateCancerTypeFilterRequest: UpdateCancerTypeFilterRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateCancerTypeFilter201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateCancerTypeFilter(filterId, updateCancerTypeFilterRequest, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['CancerTypeFilterApi.updateCancerTypeFilter']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -3768,6 +3948,26 @@ export const CancerTypeFilterApiFp = function(configuration?: Configuration) {
 export const CancerTypeFilterApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = CancerTypeFilterApiFp(configuration)
     return {
+        /**
+         * Creates a cancer type filter. The level is derived from the parent.
+         * @summary Create a cancer type filter
+         * @param {CreateCancerTypeFilterRequest} createCancerTypeFilterRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        createCancerTypeFilter(createCancerTypeFilterRequest: CreateCancerTypeFilterRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateCancerTypeFilter201Response> {
+            return localVarFp.createCancerTypeFilter(createCancerTypeFilterRequest, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Deletes the filter and all of its descendants.
+         * @summary Delete a cancer type filter
+         * @param {string} filterId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteCancerTypeFilter(filterId: string, options?: RawAxiosRequestConfig): AxiosPromise<DeleteApplications200Response> {
+            return localVarFp.deleteCancerTypeFilter(filterId, options).then((request) => request(axios, basePath));
+        },
         /**
          * Returns a single cancer type filter with its children by filter_id
          * @summary Get a single cancer type filter
@@ -3789,6 +3989,17 @@ export const CancerTypeFilterApiFactory = function (configuration?: Configuratio
         getCancerTypeFilters(parentId?: number, level?: number, options?: RawAxiosRequestConfig): AxiosPromise<GetCancerTypeFilters200Response> {
             return localVarFp.getCancerTypeFilters(parentId, level, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+         * @summary Replace a cancer type filter
+         * @param {string} filterId 
+         * @param {UpdateCancerTypeFilterRequest} updateCancerTypeFilterRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateCancerTypeFilter(filterId: string, updateCancerTypeFilterRequest: UpdateCancerTypeFilterRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateCancerTypeFilter201Response> {
+            return localVarFp.updateCancerTypeFilter(filterId, updateCancerTypeFilterRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -3796,6 +4007,28 @@ export const CancerTypeFilterApiFactory = function (configuration?: Configuratio
  * CancerTypeFilterApi - object-oriented interface
  */
 export class CancerTypeFilterApi extends BaseAPI {
+    /**
+     * Creates a cancer type filter. The level is derived from the parent.
+     * @summary Create a cancer type filter
+     * @param {CreateCancerTypeFilterRequest} createCancerTypeFilterRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public createCancerTypeFilter(createCancerTypeFilterRequest: CreateCancerTypeFilterRequest, options?: RawAxiosRequestConfig) {
+        return CancerTypeFilterApiFp(this.configuration).createCancerTypeFilter(createCancerTypeFilterRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Deletes the filter and all of its descendants.
+     * @summary Delete a cancer type filter
+     * @param {string} filterId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deleteCancerTypeFilter(filterId: string, options?: RawAxiosRequestConfig) {
+        return CancerTypeFilterApiFp(this.configuration).deleteCancerTypeFilter(filterId, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * Returns a single cancer type filter with its children by filter_id
      * @summary Get a single cancer type filter
@@ -3817,6 +4050,18 @@ export class CancerTypeFilterApi extends BaseAPI {
      */
     public getCancerTypeFilters(parentId?: number, level?: number, options?: RawAxiosRequestConfig) {
         return CancerTypeFilterApiFp(this.configuration).getCancerTypeFilters(parentId, level, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+     * @summary Replace a cancer type filter
+     * @param {string} filterId 
+     * @param {UpdateCancerTypeFilterRequest} updateCancerTypeFilterRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateCancerTypeFilter(filterId: string, updateCancerTypeFilterRequest: UpdateCancerTypeFilterRequest, options?: RawAxiosRequestConfig) {
+        return CancerTypeFilterApiFp(this.configuration).updateCancerTypeFilter(filterId, updateCancerTypeFilterRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -13282,6 +13527,44 @@ export const ProjectGrantApiAxiosParamCreator = function (configuration?: Config
             };
         },
         /**
+         * Soft delete a project grant and its versions
+         * @summary ProjectGrantController@destroy
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteProjectGrant: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('deleteProjectGrant', 'id', id)
+            const localVarPath = `/api/v1/project_grants/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Get all project grants
          * @summary ProjectGrantController@index
          * @param {string} [pid] Filter by dataset pid
@@ -13380,6 +13663,44 @@ export const ProjectGrantApiAxiosParamCreator = function (configuration?: Config
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Replace project grant fields and create a new version
+         * @summary ProjectGrantController@update
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateProjectGrant: async (id: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('updateProjectGrant', 'id', id)
+            const localVarPath = `/api/v1/project_grants/{id}`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -13399,6 +13720,19 @@ export const ProjectGrantApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createProjectGrant(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ProjectGrantApi.createProjectGrant']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Soft delete a project grant and its versions
+         * @summary ProjectGrantController@destroy
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async deleteProjectGrant(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<DeleteApplications200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteProjectGrant(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectGrantApi.deleteProjectGrant']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -13433,6 +13767,19 @@ export const ProjectGrantApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['ProjectGrantApi.fetchProjectGrant']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Replace project grant fields and create a new version
+         * @summary ProjectGrantController@update
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateProjectGrant(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateCancerTypeFilter201Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateProjectGrant(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ProjectGrantApi.updateProjectGrant']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -13450,6 +13797,16 @@ export const ProjectGrantApiFactory = function (configuration?: Configuration, b
          */
         createProjectGrant(options?: RawAxiosRequestConfig): AxiosPromise<CreateProjectGrant201Response> {
             return localVarFp.createProjectGrant(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Soft delete a project grant and its versions
+         * @summary ProjectGrantController@destroy
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        deleteProjectGrant(id: number, options?: RawAxiosRequestConfig): AxiosPromise<DeleteApplications200Response> {
+            return localVarFp.deleteProjectGrant(id, options).then((request) => request(axios, basePath));
         },
         /**
          * Get all project grants
@@ -13477,6 +13834,16 @@ export const ProjectGrantApiFactory = function (configuration?: Configuration, b
         fetchProjectGrant(id: number, withRelated?: boolean, options?: RawAxiosRequestConfig): AxiosPromise<CountUniqueFieldsCollections200Response> {
             return localVarFp.fetchProjectGrant(id, withRelated, options).then((request) => request(axios, basePath));
         },
+        /**
+         * Replace project grant fields and create a new version
+         * @summary ProjectGrantController@update
+         * @param {number} id 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateProjectGrant(id: number, options?: RawAxiosRequestConfig): AxiosPromise<CreateCancerTypeFilter201Response> {
+            return localVarFp.updateProjectGrant(id, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -13492,6 +13859,17 @@ export class ProjectGrantApi extends BaseAPI {
      */
     public createProjectGrant(options?: RawAxiosRequestConfig) {
         return ProjectGrantApiFp(this.configuration).createProjectGrant(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Soft delete a project grant and its versions
+     * @summary ProjectGrantController@destroy
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public deleteProjectGrant(id: number, options?: RawAxiosRequestConfig) {
+        return ProjectGrantApiFp(this.configuration).deleteProjectGrant(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -13520,6 +13898,17 @@ export class ProjectGrantApi extends BaseAPI {
      */
     public fetchProjectGrant(id: number, withRelated?: boolean, options?: RawAxiosRequestConfig) {
         return ProjectGrantApiFp(this.configuration).fetchProjectGrant(id, withRelated, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Replace project grant fields and create a new version
+     * @summary ProjectGrantController@update
+     * @param {number} id 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public updateProjectGrant(id: number, options?: RawAxiosRequestConfig) {
+        return ProjectGrantApiFp(this.configuration).updateProjectGrant(id, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -19970,7 +20359,7 @@ export const WidgetsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createWidget(teamId: number, createWidgetRequest: CreateWidgetRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateWidget201Response>> {
+        async createWidget(teamId: number, createWidgetRequest: CreateWidgetRequest, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateCancerTypeFilter201Response>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createWidget(teamId, createWidgetRequest, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['WidgetsApi.createWidget']?.[localVarOperationServerIndex]?.url;
@@ -20109,7 +20498,7 @@ export const WidgetsApiFactory = function (configuration?: Configuration, basePa
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createWidget(teamId: number, createWidgetRequest: CreateWidgetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateWidget201Response> {
+        createWidget(teamId: number, createWidgetRequest: CreateWidgetRequest, options?: RawAxiosRequestConfig): AxiosPromise<CreateCancerTypeFilter201Response> {
             return localVarFp.createWidget(teamId, createWidgetRequest, options).then((request) => request(axios, basePath));
         },
         /**

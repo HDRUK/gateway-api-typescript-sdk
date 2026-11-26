@@ -15,7 +15,7 @@ All URIs are relative to *http://localhost*
 |[**widgetAnalytics**](#widgetanalytics) | **GET** /api/v1/teams/{teamId}/widgets/analytics | Get widget analytics for a team|
 
 # **createWidget**
-> CreateWidget201Response createWidget(createWidgetRequest)
+> CreateCancerTypeFilter201Response createWidget(createWidgetRequest)
 
 Creates a new widget for a given team
 
@@ -50,7 +50,7 @@ const { status, data } = await apiInstance.createWidget(
 
 ### Return type
 
-**CreateWidget201Response**
+**CreateCancerTypeFilter201Response**
 
 ### Authorization
 

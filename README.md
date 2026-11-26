@@ -1,4 +1,4 @@
-## @hdruk/gateway-api-sdk@2.58.0
+## @hdruk/gateway-api-sdk@2.59.0
 
 This generator creates TypeScript/JavaScript client that utilizes [axios](https://github.com/axios/axios). The generated Node module can be used in the following environments:
 
@@ -36,7 +36,7 @@ navigate to the folder of your consuming project and run one of the following co
 _published:_
 
 ```
-npm install @hdruk/gateway-api-sdk@2.58.0 --save
+npm install @hdruk/gateway-api-sdk@2.59.0 --save
 ```
 
 _unPublished (not recommended):_
@@ -63,8 +63,11 @@ Class | Method | HTTP request | Description
 *AuthenticationApi* | [**authentication**](docs/AuthenticationApi.md#authentication) | **POST** /api/v1/auth | AuthController@checkAuthorization
 *AuthenticationApi* | [**login**](docs/AuthenticationApi.md#login) | **POST** /api/v1/auth/login | AuthController@login
 *AuthenticationApi* | [**register**](docs/AuthenticationApi.md#register) | **POST** /api/v1/auth/register | AuthController@register
-*CancerTypeFilterApi* | [**getCancerTypeFilter**](docs/CancerTypeFilterApi.md#getcancertypefilter) | **GET** /api/v1/cancer-type-filters/{filter_id} | Get a single cancer type filter
-*CancerTypeFilterApi* | [**getCancerTypeFilters**](docs/CancerTypeFilterApi.md#getcancertypefilters) | **GET** /api/v1/cancer-type-filters | Get all cancer type filters
+*CancerTypeFilterApi* | [**createCancerTypeFilter**](docs/CancerTypeFilterApi.md#createcancertypefilter) | **POST** /api/v1/cancer_type_filters | Create a cancer type filter
+*CancerTypeFilterApi* | [**deleteCancerTypeFilter**](docs/CancerTypeFilterApi.md#deletecancertypefilter) | **DELETE** /api/v1/cancer_type_filters/{filter_id} | Delete a cancer type filter
+*CancerTypeFilterApi* | [**getCancerTypeFilter**](docs/CancerTypeFilterApi.md#getcancertypefilter) | **GET** /api/v1/cancer_type_filters/{filter_id} | Get a single cancer type filter
+*CancerTypeFilterApi* | [**getCancerTypeFilters**](docs/CancerTypeFilterApi.md#getcancertypefilters) | **GET** /api/v1/cancer_type_filters | Get all cancer type filters
+*CancerTypeFilterApi* | [**updateCancerTypeFilter**](docs/CancerTypeFilterApi.md#updatecancertypefilter) | **PUT** /api/v1/cancer_type_filters/{filter_id} | Replace a cancer type filter
 *CollectionsApi* | [**countUniqueFieldsCollections**](docs/CollectionsApi.md#countuniquefieldscollections) | **GET** /api/v1/collections/count/{field} | CollectionController@count
 *CollectionsApi* | [**countUniqueFieldsCollectionsV2**](docs/CollectionsApi.md#countuniquefieldscollectionsv2) | **GET** /api/v2/collections/count/{field} | CollectionController@count
 *CollectionsApi* | [**createCollections**](docs/CollectionsApi.md#createcollections) | **POST** /api/v2/collections | CollectionController@store
@@ -176,8 +179,10 @@ Class | Method | HTTP request | Description
 *MetricsApi* | [**fetchKeyMetricsV2**](docs/MetricsApi.md#fetchkeymetricsv2) | **GET** /api/v2/metrics | KeyMetricController@index
 *NightlyDatasetTestsApi* | [**fetchNightlyDatasetTestsV2**](docs/NightlyDatasetTestsApi.md#fetchnightlydatasettestsv2) | **GET** /api/v2/nightly_dataset_tests | NightlyDatasetTestController@index
 *ProjectGrantApi* | [**createProjectGrant**](docs/ProjectGrantApi.md#createprojectgrant) | **POST** /api/v1/project_grants | ProjectGrantController@store
+*ProjectGrantApi* | [**deleteProjectGrant**](docs/ProjectGrantApi.md#deleteprojectgrant) | **DELETE** /api/v1/project_grants/{id} | ProjectGrantController@destroy
 *ProjectGrantApi* | [**fetchAllProjectGrants**](docs/ProjectGrantApi.md#fetchallprojectgrants) | **GET** /api/v1/project_grants | ProjectGrantController@index
 *ProjectGrantApi* | [**fetchProjectGrant**](docs/ProjectGrantApi.md#fetchprojectgrant) | **GET** /api/v1/project_grants/{id} | ProjectGrantController@show
+*ProjectGrantApi* | [**updateProjectGrant**](docs/ProjectGrantApi.md#updateprojectgrant) | **PUT** /api/v1/project_grants/{id} | ProjectGrantController@update
 *PublicationApi* | [**countUniqueFieldsPublications**](docs/PublicationApi.md#countuniquefieldspublications) | **GET** /api/v1/publication/count/{field} | PublicationController@count
 *PublicationApi* | [**createPublications**](docs/PublicationApi.md#createpublications) | **POST** /api/v1/publications | PublicationController@store
 *PublicationApi* | [**deletePublications**](docs/PublicationApi.md#deletepublications) | **DELETE** /api/v1/publications/{id} | PublicationController@destroy
@@ -269,6 +274,8 @@ Class | Method | HTTP request | Description
  - [CreateApplications200ResponseDataInner](docs/CreateApplications200ResponseDataInner.md)
  - [CreateApplications500Response](docs/CreateApplications500Response.md)
  - [CreateApplicationsRequest](docs/CreateApplicationsRequest.md)
+ - [CreateCancerTypeFilter201Response](docs/CreateCancerTypeFilter201Response.md)
+ - [CreateCancerTypeFilterRequest](docs/CreateCancerTypeFilterRequest.md)
  - [CreateCollectionsIntegrationsRequest](docs/CreateCollectionsIntegrationsRequest.md)
  - [CreateCollectionsIntegrationsRequestDatasetsInner](docs/CreateCollectionsIntegrationsRequestDatasetsInner.md)
  - [CreateCollectionsRequest](docs/CreateCollectionsRequest.md)
@@ -301,7 +308,6 @@ Class | Method | HTTP request | Description
  - [CreateToolsIntegrationsRequestPublicationsInner](docs/CreateToolsIntegrationsRequestPublicationsInner.md)
  - [CreateToolsRequest](docs/CreateToolsRequest.md)
  - [CreateToolsRequestCollectionsInner](docs/CreateToolsRequestCollectionsInner.md)
- - [CreateWidget201Response](docs/CreateWidget201Response.md)
  - [CreateWidget400Response](docs/CreateWidget400Response.md)
  - [CreateWidgetRequest](docs/CreateWidgetRequest.md)
  - [DataAccessApplication](docs/DataAccessApplication.md)
@@ -484,6 +490,7 @@ Class | Method | HTTP request | Description
  - [UpdateApplications200ResponseData](docs/UpdateApplications200ResponseData.md)
  - [UpdateApplications404Response](docs/UpdateApplications404Response.md)
  - [UpdateApplicationsRequest](docs/UpdateApplicationsRequest.md)
+ - [UpdateCancerTypeFilterRequest](docs/UpdateCancerTypeFilterRequest.md)
  - [UpdateCollectionsV2Request](docs/UpdateCollectionsV2Request.md)
  - [UpdateDarIntegration200Response](docs/UpdateDarIntegration200Response.md)
  - [UpdateDarIntegrationRequest](docs/UpdateDarIntegrationRequest.md)

@@ -1,4 +1,4 @@
-# CreateWidget201Response
+# CreateCancerTypeFilter201Response
 
 
 ## Properties
@@ -11,9 +11,9 @@ Name | Type | Description | Notes
 ## Example
 
 ```typescript
-import { CreateWidget201Response } from '@hdruk/gateway-api-sdk';
+import { CreateCancerTypeFilter201Response } from '@hdruk/gateway-api-sdk';
 
-const instance: CreateWidget201Response = {
+const instance: CreateCancerTypeFilter201Response = {
     message,
     data,
 };
